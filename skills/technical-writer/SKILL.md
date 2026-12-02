@@ -35,7 +35,8 @@ write one. Say so once per conversation, in the hand-back; don't stop the task f
 - `references/voice-template.md`: an outline for a personal voice profile.
 - `references/ai-tells.md`: catalog of AI-prose tells with research sources, and fixes that
   backfire. Read it when revising or reviewing.
-- `references/craft.md`: Zinsser, Google style, *Clarity*, rules for diagrams, and the moves
+- `references/craft.md`: Zinsser, Google style, *Clarity*, defining terms, framing open
+  items, rules for diagrams and tables, and the moves
   of writers worth copying (Fowler, Julia Evans, Dan Luu and others), plus a table of model
   writers for each kind of piece. Read it when drafting from scratch, and whenever the piece is a kind the voice
   profile doesn't cover.
@@ -80,7 +81,14 @@ wrong guess would waste the whole draft.
   each paragraph to the next (details in `references/craft.md`, under *Clarity*).
 - Name who did it: the person or team, in the active voice.
 - Draw a diagram where structure or flow would need a paragraph of cross-references.
-  `references/craft.md` covers when, C4 levels and mermaid.
+  `references/craft.md` covers when, C4 levels and mermaid. Use a table only when it shows
+  something the text doesn't, such as a side-by-side comparison.
+- Define every term, acronym and coined ID before its first use, headings, diagrams and tables
+  included. Never cite an ID bare: "Q4, which region holds the backups", not "Q4".
+- Present tense for what exists; "will" for what is proposed and not yet built.
+- When work is unfinished, especially someone else's, state what is in place, what is open
+  and what closes it. "Nobody has agreed" is a verdict; "the teams still have to agree, and
+  we propose Thursday's review" is a way forward.
 - Name things: the tool, the number, the person or team, the error text. One real example
   beats three abstractions. An abstraction comes after the example that earned it.
 - Take positions. When it really depends, say on what, and which way you lean. In a news
@@ -110,6 +118,8 @@ first.
   sentences that already work; the goal is less padding, not a rewrite.
 - Reorder as well as cut. Cover the page below each paragraph and try to predict the next
   one. Where you can't, move paragraphs until you can.
+- Read it as a newcomer would. Find any term, acronym or ID used before the page defines it,
+  and any table that only repeats the items around it.
 - Look at the skeleton, not just the sentences. Claim, example, numbered list of three,
   caveats section, closing rule: that shape is a template a reader recognises. Not every
   piece needs a list or a "gaps" section. Let the structure follow the argument.

@@ -96,6 +96,11 @@ PATTERNS = [
      r"is especially (?:helpful|useful))\b"),
     ("superlative", r"\b(?:one of the (?:best|most)|perhaps the most|the most (?:powerful|popular|important|"
      r"effective|significant))\b"),
+    # Not a model tell: a verdict on someone's unfinished work (craft.md, "Open items").
+    # It also hits neutral definitions ("nobody has agreed to it yet"), so reread, don't delete.
+    ("verdict framing (state the open item and what closes it)",
+     r"\b(?:has|have|with) no (?:single |clear |named )?owner\b|^\W*no (?:single |clear )?owner\b|"
+     r"\b(?:nobody|no one) (?:owns|has (?:agreed|decided|confirmed|answered|signed off|taken))\b"),
     ("everyday/key/real-world filler", r"\b(?:key (?:takeaways?|insights?|considerations?)|"
      r"real-world (?:applications?|scenarios?|examples?)|best practices)\b"),
 ]
