@@ -1,7 +1,8 @@
 # Craft: the rules worth keeping, and the writers worth copying
 
 This file condenses two books and a style guide (Zinsser, Google style, *Clarity*) into
-rules you can apply while drafting, adds rules for diagrams, then describes the moves of
+rules you can apply while drafting, adds rules for defining terms, framing open items,
+diagrams and tables, then describes the moves of
 writers whose technical prose reads as human and smart. Use it when drafting from scratch or
 when a revision needs more than deleting tells.
 
@@ -16,18 +17,24 @@ when a revision needs more than deleting tells.
   Most first drafts can lose a third without losing a fact.
 - **Humanity.** Write as a person to a person. Use "I" when you mean yourself. Your opinions
   and doubts are the part only you can supply.
-- **Unity.** Pick one tense, one person, one register and one reader, and keep them.
+- **Unity.** Pick one person, one register and one reader, and keep them. Keep the tense
+  steady too, and change it only where the time really changes (a fact now, a plan later).
 - **The lead and the ending.** The first sentence has to pull the reader into the second. Stop
   when you've made the point. Don't summarize what the reader just read.
 
 ## Google developer documentation style, the parts that carry over to essays
 
-- Second person ("you") for instructions. Present tense. Active voice.
+- Second person ("you") for instructions. Active voice.
+- Present tense for what exists: the code, the documented behaviour, decisions already made.
+  Use "will" for what is proposed and not yet built, so the reader can tell a design from a
+  fact. "The service retries 3 times" is a fact; "the new service will retry 3 times" is a
+  plan.
 - Sentence case for headings. Headings say what the section is about, not a teaser.
 - Put the condition before the instruction: "To rebuild the index, run...", not "Run... to
   rebuild the index."
 - Lists for steps and for parallel items that really are parallel. Prose for reasoning.
-- Define a term the first time you use it. Spell out an acronym on first use.
+- Define a term the first time you use it. Spell out an acronym on first use. The section
+  below says how far "first use" reaches.
 - Code, commands, file names and values in code font. Show real, runnable examples.
 - Global readers: no idioms that don't translate, no culture-bound jokes in instructions,
   short sentences where precision matters.
@@ -36,6 +43,23 @@ when a revision needs more than deleting tells.
 
 When Google style and the voice profile conflict in an essay, voice wins. In reference docs
 and how-to steps, Google style wins.
+
+## Define before use
+
+A page never uses a term before it defines it. That covers acronyms and product names, and
+also the IDs and labels a page coins for itself, such as steps S1 to S9 or open questions Q1
+to Q12. It applies to headings, diagrams and tables as much as to prose. A run-order diagram
+that names S1 to S9 comes after the section that says what they are, because a reader who
+meets "S4 → S7" cold has nothing to hang it on.
+
+- Spell out an acronym the first time the page uses it, as in "point of sale (POS)". If
+  readers take the page in pieces (cards, findings, separate FAQ answers), gloss it again in
+  each piece.
+- When a page coins IDs, say once, near the top, what each kind of ID stands for.
+- A list that many items cite, such as open questions or risks, goes at the end of the page.
+  Say near the top that it is there and what it holds.
+- Never cite an ID bare. Add a few words that say what the item is, so the reader doesn't
+  have to scroll: "Q4, which region holds the backup bucket", not "Q4".
 
 ## *Clarity*: making the logic visible
 
@@ -59,6 +83,17 @@ between paragraphs, which a draft can get wrong while every sentence in it is fi
 - **Interview the author when TODOs would outnumber facts.** Ask for the missing names,
   numbers and events before drafting, because a draft built on placeholders guesses its
   structure in advance and the facts that arrive later rarely fit it.
+
+## Open items: the fact and the way forward
+
+Status reports, reviews and plans often describe work that belongs to someone else: a client,
+a vendor, another team. Write what is in place, what is still open and how it gets closed.
+"The migration has no owner" and "nobody has agreed on a rollback plan" read as a verdict on
+the people involved, and the reader learns nothing they can act on. Write the open item as
+something to settle, with the step that settles it: "The platform and data teams still have
+to agree who runs the migration, and we propose settling it at Thursday's review." Keep
+every fact and every risk; only the framing changes. Don't lead a heading or a bullet with
+"no", "nobody", "missing" or "gap".
 
 The book's advice doesn't override the opening rule in `SKILL.md`: open with the claim or a
 scene, never with a question.
@@ -103,6 +138,14 @@ flowchart LR
 ```
 
 *Containers of a small blog: what runs and what each part sends to the next.*
+
+## Tables
+
+A table must show something the text around it doesn't. It earns its place when the reader
+needs to compare items side by side, or to see the whole set at once, and nothing else on
+the page does that. A summary table whose every column repeats what each item below already
+says is padding. Fold the one or two columns that add something (an owner, a duration) into
+the items and drop the table.
 
 ## Writers to learn from (copy the moves, not the sentences)
 
