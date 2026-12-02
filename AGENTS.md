@@ -3,8 +3,12 @@
 Guidance for agents (Claude Code, Codex and others) working in this repo.
 
 - Each skill lives in `skills/<name>/` with a `SKILL.md` (YAML frontmatter with `name` and
-  `description` only, so both Claude Code and Codex accept it), plus optional `references/`
-  and `scripts/`. Keep frontmatter to those two keys.
+  `description` only, so Claude Code, Codex, and Antigravity all accept it), plus optional
+  `references/` and `scripts/`. Keep frontmatter to those two keys.
+- Each cross-agent plugin lives in `plugins/<name>/` with a root `plugin.json` and `hooks.json`
+  for Antigravity (`agy`), `.claude-plugin/plugin.json` and `hooks/hooks.json` for Claude Code,
+  `.codex-plugin/plugin.json` and `hooks/codex-hooks.json` for Codex, plus shared `skills/`,
+  `scripts/`, and `tests/`. Keep the shared core in standard-library Python.
 - `SKILL.md` is the product. Edit it like an instruction document. Keep it under ~250 lines
   and move detail into `references/`.
 - Scripts use the Python standard library only and must run on Windows, macOS and Linux.

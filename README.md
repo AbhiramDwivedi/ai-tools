@@ -1,7 +1,8 @@
 # ai-tools
 
-Skills and small tools I use with AI coding agents. Each skill is a folder with a `SKILL.md`,
-which both Claude Code and Codex read, so one copy serves both.
+Skills, plugins, and small tools I use with AI coding agents. Each skill is a folder with a
+`SKILL.md`, and each plugin bundles shared Python scripts with manifests for Antigravity (`agy`),
+Claude Code, and Codex CLI, so one copy serves all three.
 
 ## Skills
 
@@ -47,6 +48,30 @@ python skills/technical-writer/scripts/tells.py --json draft.md
 A clean run doesn't make a draft good, because the linter can't see a missing point of view,
 structural sameness or invented facts. The skill's revision passes cover those.
 
+### split-work
+
+Sizes and splits multi-step work across subagents (one agent, parallel agents, or sequential
+relays) so no single agent accumulates a huge context window. Covers writing cheap-to-start
+briefs, matching model strength to the task, handling `CHECKPOINT:` reports, and writing concise
+handoff notes. See [`skills/split-work/SKILL.md`](skills/split-work/SKILL.md).
+
+## Plugins
+
+### worktrees
+
+Cross-agent git worktree plugin for Antigravity (`agy`), Claude Code, and Codex CLI, backed by a
+shared Python standard-library core in [`plugins/worktrees/`](plugins/worktrees/README.md).
+
+- Creates isolated worktrees under `.worktrees/<name>` on `worktree-<name>` branches with locked
+  10-port slot allocation (`PORT_BASE` to `PORT_BASE+9`), `.worktreeinclude` copying, and
+  `.worktree-setup.{sh,ps1}` support.
+- Automatically cleans merged worktrees after `git merge` (handling merge commits, squash merges,
+  and rebases) without ever passing `--force` to `git worktree remove` or deleting dirty, locked,
+  active, or unmerged branches.
+- Guards against stopping inside a dirty managed worktree, shields host agent processes during
+  process cleanup, and skips auto-isolation when ignored nested git repos exist without a setup
+  script.
+
 ## Install
 
 macOS / Linux:
@@ -63,8 +88,13 @@ git clone https://github.com/AbhiramDwivedi/ai-tools.git
 cd ai-tools; .\install.ps1           # directory junctions; add -Copy to copy instead
 ```
 
-Both scripts install into `~/.claude/skills/` and `~/.codex/skills/` (or `$CODEX_HOME/skills`).
-With links, a `git pull` updates the installed skill.
+Both scripts install skills into `~/.claude/skills/`, `~/.codex/skills/` (or `$CODEX_HOME/skills`),
+and `~/.gemini/config/skills/`, and install plugins into `~/.gemini/config/plugins/` (plus plugin
+skills for Claude Code and Codex). With links, a `git pull` updates everything in place.
+
+For native plugin hooks in Claude Code, load `./plugins/worktrees` with
+`claude --plugin-dir ./plugins/worktrees` (or install via `/plugin`). For Codex CLI, approve the
+plugin hook via `/hooks`.
 
 ## Use
 

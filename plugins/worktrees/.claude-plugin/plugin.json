@@ -1,0 +1,10 @@
+{
+  "name": "worktrees",
+  "version": "1.0.0",
+  "description": "Cross-agent git worktree isolation, slot allocation, and safe merge cleanup.",
+  "author": {
+    "name": "Abhiram Dwivedi",
+    "url": "https://github.com/AbhiramDwivedi"
+  },
+  "license": "MIT"
+}

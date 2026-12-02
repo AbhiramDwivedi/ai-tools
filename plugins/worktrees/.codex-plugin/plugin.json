@@ -1,0 +1,7 @@
+{
+  "name": "worktrees",
+  "version": "1.0.0",
+  "description": "Cross-agent git worktree isolation, slot allocation, and safe merge cleanup.",
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json"
+}
