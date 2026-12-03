@@ -41,35 +41,39 @@ shared Python helpers in [`plugins/worktrees/`](plugins/worktrees/README.md).
 
 ## Install
 
-Install a single skill with the `skills` CLI:
+Install a standalone skill (`technical-writer` or `split-work`) with the `skills` CLI:
 
 ```sh
 npx skills add AbhiramDwivedi/ai-tools --skill technical-writer
 ```
 
-Or install all skills and plugins from a local clone so `git pull` updates everything in place:
+`npx skills` only installs standalone skill folders, so it does not install plugins like `worktrees`
+(which bundle shared scripts and lifecycle hooks alongside their skills). To install everything from
+a local clone:
 
 macOS / Linux:
 
 ```sh
 git clone https://github.com/AbhiramDwivedi/ai-tools.git
-cd ai-tools && ./install.sh          # symlinks; add --copy to copy instead
+cd ai-tools && ./install.sh          # links for Claude/Codex, copies for Antigravity
 ```
 
 Windows (PowerShell):
 
 ```powershell
 git clone https://github.com/AbhiramDwivedi/ai-tools.git
-cd ai-tools; .\install.ps1           # directory junctions; add -Copy to copy instead
+cd ai-tools; .\install.ps1           # junctions for Claude/Codex, copies for Antigravity
 ```
 
-Both scripts install skills into `~/.claude/skills/`, `~/.codex/skills/` (or `$CODEX_HOME/skills`),
-and `~/.gemini/config/skills/`, and install plugins into `~/.gemini/config/plugins/` (plus plugin
-skills for Claude Code and Codex).
+Both scripts install standalone skills into `~/.claude/skills/`, `~/.codex/skills/` (or
+`$CODEX_HOME/skills`), and `~/.gemini/config/skills/`, and install plugins into
+`~/.gemini/config/plugins/`. Pass `--copy` (or `-Copy`) to copy into Claude Code and Codex as well.
+Antigravity always receives real copies because its runtime skips directory junctions and symlinks,
+so re-run the installer after `git pull` to pick up updates there.
 
-For native plugin hooks in Claude Code, load `./plugins/worktrees` with
-`claude --plugin-dir ./plugins/worktrees` (or install via `/plugin`). For Codex CLI, approve the
-plugin hook via `/hooks`.
+For the `worktrees` plugin in Claude Code, load `./plugins/worktrees` with
+`claude --plugin-dir ./plugins/worktrees` (or install via `/plugin`). For Codex CLI, load the plugin
+and approve its hook via `/hooks`.
 
 ## Use
 
