@@ -6,6 +6,8 @@ Most "humanizer" prompts ban words like "delve" and strip em dashes. Token bans 
 
 `technical-writer` fixes the thinking and facts first, and the wording second. It draws on Zinsser's *On Writing Well*, Google developer documentation style, *Clarity*, and AI-prose research, with an optional personal voice profile stored outside the repo.
 
+![Before and after comparison showing technical-writer cutting a 122-word Opus 5.5 paragraph down to 56 words and flagging missing metrics with a TODO](../../assets/technical-writer-before-after.svg)
+
 ## Quick start
 
 ```sh
@@ -131,6 +133,18 @@ Ask for a review rather than a rewrite, and the skill lists substance problems b
 ```
 
 ## How it works
+
+```mermaid
+flowchart LR
+    In["Notes or draft"] --> Extract["Extract facts & POV"]
+    Extract --> Gate{"Enough facts?"}
+    Gate -- No --> Ask["Ask 3-5 targeted questions"]
+    Ask --> Extract
+    Gate -- Yes --> Draft["Draft (flag gaps with TODO)"]
+    Draft --> PassA["Pass A: Substance"]
+    PassA --> PassB["Pass B: tells.py & rewrite"]
+    PassB --> PassC["Pass C: Voice & ear"]
+```
 
 Before drafting, the skill extracts the concrete names, numbers, errors, and point of view from your material. It marks missing specifics with `[TODO: ...]` and never invents details to fill a gap. When TODOs would outnumber facts, the skill pauses and asks 3 to 5 targeted questions before writing a word.
 
