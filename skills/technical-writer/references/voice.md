@@ -23,6 +23,13 @@ phrasing.
 
 For any format this table does not cover, follow the writers listed in `references/craft.md`.
 
+Use **example-first** in essays, blog posts, and tutorials so a concrete incident hooks the
+reader and earns the general rule ("Last week a listing went live at $38,900 for a lamp...
+A JSON schema only checks structure."). Use **concept-first** in reference docs, RFCs, and
+explainers so a scanning reader gets the rule in sentence one, then the worked example to
+confirm it ("A JSON schema validates field names and types, not value ranges. For example,
+if a model outputs `3890000` for `price_cents`...").
+
 ## Earn it: rhetorical moves vs. empty tics
 
 Do not ban rhythm, wit, or metaphor out of fear of sounding like a model. Distinguish earned
