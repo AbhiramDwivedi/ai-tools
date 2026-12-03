@@ -59,18 +59,18 @@ handoff notes. See [`skills/split-work/SKILL.md`](skills/split-work/SKILL.md).
 
 ### worktrees
 
-Cross-agent git worktree plugin for Antigravity (`agy`), Claude Code, and Codex CLI, backed by a
-shared Python standard-library core in [`plugins/worktrees/`](plugins/worktrees/README.md).
+Cross-agent git worktree plugin for Antigravity (`agy`), Claude Code, and Codex CLI, backed by
+shared Python helpers in [`plugins/worktrees/`](plugins/worktrees/README.md).
 
-- Creates isolated worktrees under `.worktrees/<name>` on `worktree-<name>` branches with locked
-  10-port slot allocation (`PORT_BASE` to `PORT_BASE+9`), `.worktreeinclude` copying, and
-  `.worktree-setup.{sh,ps1}` support.
-- Automatically cleans merged worktrees after `git merge` (handling merge commits, squash merges,
-  and rebases) without ever passing `--force` to `git worktree remove` or deleting dirty, locked,
-  active, or unmerged branches.
-- Guards against stopping inside a dirty managed worktree, shields host agent processes during
-  process cleanup, and skips auto-isolation when ignored nested git repos exist without a setup
-  script.
+- **`/worktree`** creates and manages isolated worktrees under `.worktrees/<name>` on
+  `worktree-<name>` branches with locked 10-port slot allocation (`PORT_BASE` to `PORT_BASE+9`),
+  `.worktreeinclude` copying, and `.worktree-setup.{sh,ps1}` support.
+- **`/tidy`** runs safe deterministic cleanup (merged worktrees, local/remote branches, orphaned
+  processes, stale default branch) and lets the agent inspect and resolve anything kept behind
+  (dirty edits, locked checkouts, or unmerged `worktree-*` work).
+- Lifecycle hooks automatically isolate editing subagents, sweep clean merged worktrees after
+  `git merge` (handling merge commits, squash merges, and rebases), guard against stopping in a
+  dirty worktree, and skip auto-isolation when ignored nested git repos lack a setup script.
 
 ## Install
 
