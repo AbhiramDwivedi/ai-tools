@@ -287,20 +287,41 @@ def report(name, r):
 
 
 def main(argv):
-    as_json = "--json" in argv
-    files = [a for a in argv if a != "--json"] or ["-"]
+    as_json = False
+    files = []
+    for a in argv:
+        if a == "--json":
+            as_json = True
+        elif a.startswith("-") and a != "-":
+            print(f"tells.py: unknown option: {a}", file=sys.stderr)
+            return 2
+        else:
+            files.append(a)
+    if not files:
+        files = ["-"]
+
     results = {}
     for f in files:
-        text = sys.stdin.read() if f == "-" else open(f, encoding="utf-8").read()
+        if f == "-":
+            text = sys.stdin.read()
+        else:
+            try:
+                with open(f, encoding="utf-8") as fh:
+                    text = fh.read()
+            except OSError as exc:
+                print(f"tells.py: cannot read {f}: {exc.strerror or exc}", file=sys.stderr)
+                return 1
         results[f] = analyse(text)
+
     if as_json:
         json.dump(results, sys.stdout, indent=2)
     else:
         for f, r in results.items():
             report(f, r)
+    return 0
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stdin.reconfigure(encoding="utf-8")
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))

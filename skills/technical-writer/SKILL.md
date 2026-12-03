@@ -1,6 +1,6 @@
 ---
 name: technical-writer
-description: Draft, revise or review technical prose (blog posts, essays, reference docs, newspaper pieces, READMEs) so it reads as written by a sharp, opinionated engineer and not by a model. Combines Zinsser, Google developer-docs style, recent research on how AI prose differs from human prose, and an optional personal voice profile. Use when asked to write or edit an article, post, column or doc, to "humanize" or "de-AI" text, or to check whether a draft sounds AI-written.
+description: Use when writing, editing, or reviewing technical prose (posts, essays, docs, READMEs) or asked to humanize, de-AI, or check for AI tells. Combines Zinsser, Google style, and AI-prose research.
 ---
 
 # Technical writer

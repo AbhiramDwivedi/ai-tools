@@ -1,52 +1,19 @@
 # ai-tools
 
-Skills, plugins, and small tools I use with AI coding agents. Each skill is a folder with a
-`SKILL.md`, and each plugin bundles shared Python scripts with manifests for Antigravity (`agy`),
-Claude Code, and Codex CLI, so one copy serves all three.
+Skills and plugins I use with AI coding agents. Each skill is a folder with a `SKILL.md`, and
+each plugin bundles shared Python scripts with manifests for Antigravity (`agy`), Claude Code,
+and Codex CLI, so one copy serves all three.
 
 ## Skills
 
 ### technical-writer
 
-Drafts, revises and reviews technical prose (blog posts, reference docs, newspaper pieces,
-READMEs) so it reads like a sharp engineer wrote it.
-
-I used to ask for three things on every piece: the humanizer skill, Google's developer
-documentation style, and Zinsser's principles. The output still needed hand edits, so this
-skill adds two sources to those three: research on how AI prose differs from human prose, and
-a voice built from the edits AI drafts keep needing.
-
-The most useful research finding is that people who use chatbots a lot spot machine text
-almost perfectly, and they judge the whole piece (no point of view, nothing specific, uniform
-smoothness) rather than single words. So the skill fixes the thinking first and the wording
-second. The sources are in
-[`references/ai-tells.md`](skills/technical-writer/references/ai-tells.md), along with the
-phrases current models overuse from Graphite's October 2026 study, such as "this matters",
-"why X matters" and "looking ahead". Those phrases have replaced the em dash as the commonest
-sign of a model.
-
-The default voice is in [`references/voice.md`](skills/technical-writer/references/voice.md),
-with before/after edits taken from revisions of real AI drafts. You can give the skill your
-own voice instead (see below). For kinds of piece the voice doesn't cover, such as news
-reports, READMEs and release notes, the skill copies writers who do them well. They are listed
-in [`references/craft.md`](skills/technical-writer/references/craft.md).
-
-The skill isn't meant to fool anyone. It adds a one-line AI disclosure when your voice
-profile, you or the publication ask for one, and offers one otherwise. Either way, the prose
-has to pass the same checks.
-
-It also ships a linter for the mechanical tells (contrast framing, narrated significance,
-trailing "-ing" clauses, em dashes, AI vocabulary, uniform sentence length and more). It needs
-only the Python standard library:
-
-```sh
-python skills/technical-writer/scripts/tells.py draft.md
-cat draft.md | python skills/technical-writer/scripts/tells.py -
-python skills/technical-writer/scripts/tells.py --json draft.md
-```
-
-A clean run doesn't make a draft good, because the linter can't see a missing point of view,
-structural sameness or invented facts. The skill's revision passes cover those.
+Writes and edits technical prose (blog posts, essays, reference docs, news pieces, READMEs) so it
+reads like a sharp engineer wrote it. Combines Zinsser, Google developer docs style, *Clarity*,
+research on AI-prose tells, and an optional personal voice profile at
+`~/.config/technical-writer/voice.md`, plus a standalone Python linter (`scripts/tells.py`) for
+mechanical tells. See [`skills/technical-writer/README.md`](skills/technical-writer/README.md)
+for before/after examples and custom voice setup.
 
 ### split-work
 
@@ -74,6 +41,14 @@ shared Python helpers in [`plugins/worktrees/`](plugins/worktrees/README.md).
 
 ## Install
 
+Install a single skill with the `skills` CLI:
+
+```sh
+npx skills add AbhiramDwivedi/ai-tools --skill technical-writer
+```
+
+Or install all skills and plugins from a local clone so `git pull` updates everything in place:
+
 macOS / Linux:
 
 ```sh
@@ -90,7 +65,7 @@ cd ai-tools; .\install.ps1           # directory junctions; add -Copy to copy in
 
 Both scripts install skills into `~/.claude/skills/`, `~/.codex/skills/` (or `$CODEX_HOME/skills`),
 and `~/.gemini/config/skills/`, and install plugins into `~/.gemini/config/plugins/` (plus plugin
-skills for Claude Code and Codex). With links, a `git pull` updates everything in place.
+skills for Claude Code and Codex).
 
 For native plugin hooks in Claude Code, load `./plugins/worktrees` with
 `claude --plugin-dir ./plugins/worktrees` (or install via `/plugin`). For Codex CLI, approve the
@@ -98,20 +73,10 @@ plugin hook via `/hooks`.
 
 ## Use
 
-- Claude Code: `/technical-writer`, or ask it to write or edit a post; the skill loads by
-  description.
-- Codex: `$technical-writer` or mention the skill by name, or let it trigger by description.
-- Any other agent: point it at `skills/technical-writer/SKILL.md` and tell it to follow it.
-
-### Make it sound like you
-
-The skill works out of the box with its default voice. To make it write like you, put a
-personal profile at `~/.config/technical-writer/voice.md` (on Windows,
-`%USERPROFILE%\.config\technical-writer\voice.md`). Start from the outline in
-[`references/voice-template.md`](skills/technical-writer/references/voice-template.md): your
-registers, a few samples, the edits you keep making to AI drafts, and whether you disclose
-AI help. The profile lives outside the repo, so `git pull` and reinstalling never touch it.
-Where it says nothing, the default voice applies.
+- Claude Code and Antigravity (`agy`): invoke skills with `/<skill-name>` (for example
+  `/technical-writer` or `/worktree`), or let them trigger by description.
+- Codex: invoke with `$<skill-name>`, mention the skill by name, or let it trigger by description.
+- Any other agent: point it at the skill's `SKILL.md` and tell it to follow it.
 
 ## License
 
