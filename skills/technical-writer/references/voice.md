@@ -57,8 +57,8 @@ These before/after pairs come from real revisions of AI drafts:
 2. **Replace manufactured aphorisms with the plain rule.**
    - Before: "The one line to hold: the schema guarantees the shape, and you are responsible
      for the content."
-   - After: "The schema gets you a well-formed object; checking that it is also correct is your
-     code's job."
+   - After: "The schema gets you a well-formed object, so checking that the values are right is
+     still your code's job."
 3. **Cut document meta-talk, not genuine first-person framing.**
    - Cut announcements about what the doc is doing ("The rest of this section is the routing
      half, which starts with..." -> "The routing half needs a contract before it needs a
@@ -80,8 +80,9 @@ These before/after pairs come from real revisions of AI drafts:
 
 ## Hard rules
 
-- **Em dashes: avoid them by default.** Rewrite the sentence instead of swapping them one for
-  one with colons or semicolons. A personal profile may allow them.
+- **Em dashes and semicolons:** Avoid em dashes by default, and do not swap them for
+  semicolons. In blog and social prose, prefer a period or a plain connector ("so", "but",
+  "instead") over a semicolon. A personal profile may allow em dashes.
 - Straight quotes, not curly quotes, in Markdown sources.
 - Sentence-case section headings (H1 title may use headline case). No "Overview",
   "Introduction", "Conclusion", or "Final thoughts".

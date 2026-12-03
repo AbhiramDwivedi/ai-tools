@@ -102,8 +102,8 @@ Two findings change the advice:
    Opus 5.5 mostly dropped those and picked up the helpfulness phrases. Each fix pushes the
    habit somewhere else. That is why the deep tells above come first.
 
-"In practice" (7x) and "instead, it" (8x) are on the list too, but good technical writers use
-both all the time. The linter doesn't flag them. Notice when they become a habit.
+"In practice" (7x) is on the list too, but good technical writers use it all the time. The
+linter doesn't flag it. Notice when it becomes a habit.
 
 Caveats: Graphite sells SEO and "AI search" services. The human articles predate ChatGPT, so
 some of the gap comes from era and topic. A Claude model judged the "mannered prose" scores.
