@@ -57,6 +57,11 @@ thinking first and the sentences second.
   sentence, and turning an adjective into a slogan ("stale is expensive") hides the actual
   failure mode [E]. Fix: state what actually breaks ("Once that state goes stale, the router
   sends work to the wrong place.").
+- **Synonym cycling ("elegant variation").** Rotating through different nouns for the same
+  component in one paragraph ("the router" -> "the dispatch layer" -> "the orchestration
+  tier") to avoid repeating a word (Wikipedia `WP:AISIGNS`) [E]. In technical prose, changing
+  the noun makes the reader wonder if you mean a different component. Fix: repeat the exact
+  noun.
 
 ## Word tells
 
