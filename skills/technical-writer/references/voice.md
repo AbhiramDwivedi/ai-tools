@@ -57,9 +57,13 @@ These before/after pairs come from real revisions of AI drafts:
      for the content."
    - After: "The schema gets you a well-formed object; checking that it is also correct is your
      code's job."
-3. **Cut self-narration.**
-   - Before: "The rest of this section is the routing half, which starts with..."
-   - After: "The routing half needs a contract before it needs a model."
+3. **Cut document meta-talk, not genuine first-person framing.**
+   - Cut announcements about what the doc is doing ("The rest of this section is the routing
+     half, which starts with..." -> "The routing half needs a contract before it needs a
+     model.", or "The part that interests me is the tracking.").
+   - Keep first-person framing that explains what the author actually did, built, drew, or
+     wanted to figure out ("I wanted to map where the cost lives in each, so I drew this
+     diagram."). Stripping that turns a personal post into a textbook.
 4. **Turn vague tests into runnable instructions.**
    - Before: "you read the function body, and the read takes seconds: is there a model call
      feeding the branch?"

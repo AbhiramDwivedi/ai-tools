@@ -69,8 +69,10 @@ Run these on your own draft and on any draft you are given.
   before trimming. Cut 15 to 30 percent of padding and restatement, replace generic claims
   ("many teams", "significant gains") with particulars or `[TODO]`, give the strongest
   objection its own paragraph, and break up the predictable AI skeleton (claim, example, list
-  of three, caveats, closing rule). Keep input sentences that carry real voice or concrete
-  facts, but do not spare self-narration or slogans just because they were in the input draft.
+  of three, caveats, closing rule). Keep input sentences that carry real voice, concrete facts,
+  or the author's genuine first-person motive ("I wanted to work out...", "I built this
+  diagram because..."), but do not spare document meta-talk or slogans just because they were
+  in the input draft.
 - **Pass B (tells).** Run `scripts/tells.py` (or check by eye against `references/ai-tells.md`
   if Python is unavailable). Treat hits as prompts to reread, not orders to delete. Rewrite
   the sentence rather than swapping single words or turning em dashes into semicolons. Watch
