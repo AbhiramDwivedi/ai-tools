@@ -22,7 +22,7 @@ import sys
 WORDS = """
 delve delves delving tapestry testament pivotal crucial crucially intricate
 intricacies multifaceted seamless seamlessly robust leverage leveraging
-elevate elevates foster fosters fostering harness harnessing unlock unlocks
+elevate elevates foster fosters fostering harnessing unlock unlocks
 unleash empower empowers empowering vibrant nuanced meticulous meticulously
 notably moreover furthermore additionally paramount holistic synergy
 streamline streamlines cutting-edge ever-evolving game-changer game-changing
@@ -45,6 +45,8 @@ PATTERNS = [
      r"here is (?:the|an?) [\w-]+ that (?:makes|matters|counts)|"
      r"what makes (?:this|it) [\w ]{0,24}worth (?:reading|your time)|"
      r"the (?:real|whole) (?:point|lesson|takeaway) (?:is|here)|the key (?:thing|point) (?:is|here)|"
+     r"the (?:part|thing) that interests me (?:is|here)|what (?:interests|strikes) me (?:is|here)|"
+     r"the interesting (?:part|thing) (?:is|here)|"
      r"exactly what separates|importantly)\b"),
     ("manufactured antithesis (stops X, starts Y)", r"\bstops? \w+ing\b[^.?!]{0,40}\bstarts? \w+ing\b"),
     ("negative parallelism (not X, but Y)",

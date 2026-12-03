@@ -66,15 +66,18 @@ wrong guess would waste the draft):
 Run these on your own draft and on any draft you are given.
 
 - **Pass A (substance).** Read as a skeptical expert. Reorder paragraphs so the argument flows
-  before trimming. Cut 15 to 30 percent of padding and restatement, keep sentences of the
-  author's that already work, replace generic claims ("many teams", "significant gains") with
-  particulars or `[TODO]`, give the strongest objection its own paragraph, and break up the
-  predictable AI skeleton (claim, example, list of three, caveats, closing rule).
+  before trimming. Cut 15 to 30 percent of padding and restatement, replace generic claims
+  ("many teams", "significant gains") with particulars or `[TODO]`, give the strongest
+  objection its own paragraph, and break up the predictable AI skeleton (claim, example, list
+  of three, caveats, closing rule). Keep input sentences that carry real voice or concrete
+  facts, but do not spare self-narration or slogans just because they were in the input draft.
 - **Pass B (tells).** Run `scripts/tells.py` (or check by eye against `references/ai-tells.md`
   if Python is unavailable). Treat hits as prompts to reread, not orders to delete. Rewrite
   the sentence rather than swapping single words or turning em dashes into semicolons. Watch
-  especially for empty contrast frames, narrated significance, trailing `-ing` pseudo-analysis,
-  fabricated closers, and current-model frames ("why X matters", "looking ahead").
+  especially for empty contrast frames, narrated significance (including soft first-person
+  announcers like "The part that interests me is..."), mid-piece slogans standing in for
+  mechanics ("stale is expensive"), trailing `-ing` pseudo-analysis, fabricated closers, and
+  current-model frames ("why X matters", "looking ahead").
 - **Pass C (voice and ear).** Check against the voice profile and read aloud in your head.
   Fix stumbles and runs of identical sentence shapes. Do not overcorrect into choppy fragments,
   planted roughness, or over-hedged prose.

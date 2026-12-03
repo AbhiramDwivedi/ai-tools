@@ -43,7 +43,7 @@ class TellsLinterTests(unittest.TestCase):
 
     def test_ordinary_prose_and_ranges_stay_quiet(self):
         prose = (
-            "Between 2020\u20132025, our team shipped a dependable parser. "
+            "Between 2020\u20132025, our team shipped a dependable parser and test harness. "
             "That said, it really needed better tests, docs, and benchmarks.\n"
         )
         proc = subprocess.run(
@@ -57,6 +57,19 @@ class TellsLinterTests(unittest.TestCase):
         result = json.loads(proc.stdout)["-"]
         self.assertEqual(result["hits"], [])
         self.assertEqual(result["warnings"], [])
+
+    def test_soft_self_narration_is_flagged(self):
+        prose = "The part that interests me is the tracking.\n"
+        proc = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), "--json", "-"],
+            input=prose,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        kinds = {h["kind"] for h in json.loads(proc.stdout)["-"]["hits"]}
+        self.assertIn("narrated significance", kinds)
 
     def test_missing_file_returns_clean_error(self):
         proc = run_tells(str(SKILL_DIR / "tests" / "does-not-exist.md"))

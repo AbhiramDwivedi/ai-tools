@@ -52,6 +52,11 @@ thinking first and the sentences second.
   name the thing: "This retry loop means...".
 - **Hedge stacks.** "may potentially", "could arguably", "to some extent" [E]. Fix: hedge once,
   where the uncertainty is real, and say what it depends on.
+- **Soft self-narration and mid-piece slogans.** "The part that interests me is the tracking.
+  It's where things go stale, and stale is expensive." Announcing your interest wastes a
+  sentence, and turning an adjective into a slogan ("stale is expensive") hides the actual
+  failure mode [E]. Fix: state what actually breaks ("Once that state goes stale, the router
+  sends work to the wrong place.").
 
 ## Word tells
 
