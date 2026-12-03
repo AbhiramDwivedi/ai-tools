@@ -31,16 +31,15 @@ showcases showcasing boasts commendable invaluable enhance enhances
 enduring profound transformative groundbreaking interplay navigate
 navigating bustling nestled garner garnered align aligns resonate
 resonates intrinsic noteworthy comprehensive utilize utilizes
-dependable thoughtful meaningful
 """.split()
 
 # (label, regex). Case-insensitive. Keep these specific; vague patterns
 # produce noise and train the writer to ignore the report.
-INTENSIFIER = ("intensifier", r"\b(?:very|really|truly|incredibly|remarkably|deeply|profoundly|undeniably|"
-     r"genuine|genuinely|fundamentally|simply|clearly|obviously|vastly)\b")
+INTENSIFIER = ("intensifier", r"\b(?:truly|incredibly|remarkably|deeply|profoundly|undeniably|"
+     r"genuinely|fundamentally|vastly)\b")
 
 PATTERNS = [
-    ("em/en dash", r"[—–]| -- "),
+    ("em dash", r"—| -- "),
     ("narrated significance",
      r"\b(?:the one (?:line|thing|rule|takeaway) to (?:hold|keep|remember)|"
      r"here is (?:the|an?) [\w-]+ that (?:makes|matters|counts)|"
@@ -48,11 +47,10 @@ PATTERNS = [
      r"the (?:real|whole) (?:point|lesson|takeaway) (?:is|here)|the key (?:thing|point) (?:is|here)|"
      r"exactly what separates|importantly)\b"),
     ("manufactured antithesis (stops X, starts Y)", r"\bstops? \w+ing\b[^.?!]{0,40}\bstarts? \w+ing\b"),
-    ("colon-zinger", r"(?<=\w): (?:a|an|the) \w+(?: \w+){0,5}\.(?:\s|$)"),
     ("negative parallelism (not X, but Y)",
      r"\bnot (?:just|only|merely|simply)\b[^.?!]{1,80}\bbut(?: also)?\b"),
     ("negative parallelism (it's not X, it's Y)",
-     r"\b(?:it|this|that)(?:'s| is)(?: not|n't)\b[^.?!]{1,60}[.;,—–-]\s*(?:it|this|that)(?:'s| is)\b"),
+     r"\b(?:it|this|that)(?:'s| is)(?: not|n't)\b[^.?!]{1,60}[.;,—-]\s*(?:it|this|that)(?:'s| is)\b"),
     ("negative parallelism (X isn't Y. It's Z)",
      r"\b(?:is|are|was|were)n't (?:just |about |only |merely )?[^.?!]{1,60}[.;]\s+"
      r"(?:it|they|this|that)(?:'s|'re| is| are| was| were)\b"),
@@ -65,8 +63,7 @@ PATTERNS = [
      r"buckle up|without further ado|in this (?:post|article|guide),? (?:we|I)(?:'ll| will))\b"),
     ("summary closer", r"\b(?:in conclusion|in summary|to sum up|the bottom line|at the end of the day|"
      r"ultimately(?=,)|all in all)\b"),
-    ("filler", r"\b(?:in order to|due to the fact|at this point in time|in the event that|"
-     r"that said|the ability to)\b"),
+    ("filler", r"\b(?:due to the fact|at this point in time|in the event that)\b"),
     ("throat-clearing", r"\b(?:it(?:'s| is) (?:worth noting|important to note|important to remember|"
      r"crucial to)|it should be noted|needless to say|when it comes to|at its core|"
      r"in today's (?:\w+ )?(?:world|landscape|age|era))\b"),
@@ -92,22 +89,12 @@ PATTERNS = [
      r"\bmatters (?:most|enormously|more than)\b|\bwhat matters (?:is|here|most)\b"),
     ("forecast/next-step frame", r"\blooking ahead\b|\bwhat comes next\b|\badds? another layer\b|"
      r"\bjust as important\b|\brather than simply\b|\b(?:is|are) more than (?:a|an|just)\b"),
-    ("helpfulness pitch", r"\b(?:can help you|helps you (?:avoid|stay|get|make|keep)|makes it easier|"
-     r"is especially (?:helpful|useful))\b"),
-    ("superlative", r"\b(?:one of the (?:best|most)|perhaps the most|the most (?:powerful|popular|important|"
-     r"effective|significant))\b"),
-    # Not a model tell: a verdict on someone's unfinished work (craft.md, "Open items").
-    # It also hits neutral definitions ("nobody has agreed to it yet"), so reread, don't delete.
-    ("verdict framing (state the open item and what closes it)",
-     r"\b(?:has|have|with) no (?:single |clear |named )?owner\b|^\W*no (?:single |clear )?owner\b|"
-     r"\b(?:nobody|no one) (?:owns|has (?:agreed|decided|confirmed|answered|signed off|taken))\b"),
-    ("everyday/key/real-world filler", r"\b(?:key (?:takeaways?|insights?|considerations?)|"
-     r"real-world (?:applications?|scenarios?|examples?)|best practices)\b"),
+    ("key/real-world filler", r"\b(?:key (?:takeaways?|insights?|considerations?)|"
+     r"real-world (?:applications?|scenarios?|examples?))\b"),
 ]
 
 PATTERNS.append(INTENSIFIER)
 
-TRIAD = re.compile(r"\b\w+(?: \w+)?, \w+(?: \w+)?,? and \w+(?: \w+)?\b")
 BOLD_BULLET = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+\*\*[^*]+\*\*")
 BULLET = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
 HEADING = re.compile(r"^#{1,6}\s+(.*)$")
@@ -206,7 +193,7 @@ def analyse(text):
         seen = []
         for label, rx in compiled:
             for m in rx.finditer(line):
-                if label != "em/en dash":
+                if label != "em dash":
                     if any(a < m.end() and m.start() < b for a, b in seen):
                         continue  # one finding per span, even if two patterns match it
                     seen.append(m.span())
@@ -232,10 +219,9 @@ def analyse(text):
     bullets = sum(1 for l in lines if BULLET.match(l))
     bold_bullets = sum(1 for l in lines if BOLD_BULLET.match(l))
     stats.update(
-        em_dashes_per_1k=per_k(len(re.findall(r"[—–]|\s--\s", body))),
+        em_dashes_per_1k=per_k(len(re.findall(r"—|\s--\s", body))),
         semicolons_per_1k=per_k(body.count(";")),
         colons_in_prose_per_1k=per_k(len(re.findall(r"[a-z]: [a-z]", body))),
-        triads_per_1k=per_k(len(TRIAD.findall(body))),
         bullet_lines=bullets, bold_lead_bullets=bold_bullets,
     )
 
@@ -249,8 +235,6 @@ def analyse(text):
     semis, colons = body.count(";"), len(re.findall(r"[a-z]: [a-z]", body))
     if (semis >= 3 and stats["semicolons_per_1k"] > 4) or (colons >= 3 and stats["colons_in_prose_per_1k"] > 6):
         warnings.append("Heavy semicolon/colon use, often a sign of em dashes swapped one for one.")
-    if len(TRIAD.findall(body)) >= 2 and stats["triads_per_1k"] > 4:
-        warnings.append("Many 'X, Y, and Z' lists. Check whether each list really has three items.")
     if bullets and bold_bullets / bullets > 0.5 and bold_bullets >= 3:
         warnings.append("Most bullets open with a bold label. Consider prose, or plain bullets.")
     if bullets > 0.4 * max(1, stats["sentences"]) and bullets >= 8:
@@ -269,7 +253,7 @@ def report(name, r):
     else:
         print()
     print(f"   per 1k words: em dash {s['em_dashes_per_1k']}, semicolon {s['semicolons_per_1k']}, "
-          f"colon {s['colons_in_prose_per_1k']}, triads {s['triads_per_1k']}; "
+          f"colon {s['colons_in_prose_per_1k']}; "
           f"bullets {s['bullet_lines']} ({s['bold_lead_bullets']} bold-led)")
     for w in r["warnings"]:
         print(f"   ! {w}")

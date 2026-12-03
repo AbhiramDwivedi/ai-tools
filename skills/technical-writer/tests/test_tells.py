@@ -27,7 +27,7 @@ class TellsLinterTests(unittest.TestCase):
         result = data[str(SAMPLE_AI)]
         kinds = {h["kind"] for h in result["hits"]}
         self.assertIn("AI-favoured word", kinds)
-        self.assertIn("em/en dash", kinds)
+        self.assertIn("em dash", kinds)
         self.assertIn("'matters' frame", kinds)
         self.assertIn("signposting", kinds)
         self.assertGreaterEqual(len(result["hits"]), 15)
@@ -38,6 +38,23 @@ class TellsLinterTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)
         result = data[str(SAMPLE_HUMAN)]
+        self.assertEqual(result["hits"], [])
+        self.assertEqual(result["warnings"], [])
+
+    def test_ordinary_prose_and_ranges_stay_quiet(self):
+        prose = (
+            "Between 2020\u20132025, our team shipped a dependable parser. "
+            "That said, it really needed better tests, docs, and benchmarks.\n"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), "--json", "-"],
+            input=prose,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        result = json.loads(proc.stdout)["-"]
         self.assertEqual(result["hits"], [])
         self.assertEqual(result["warnings"], [])
 

@@ -7,7 +7,7 @@ report it but nobody has measured it. Sources are at the end.
 The point of this file is not to dodge detectors. It is to get rid of the habits that make
 prose worse, and those habits happen to be what readers notice.
 
-## The finding that matters most
+## The central finding
 
 Readers who use chatbots a lot are very good at spotting machine text. In one study a vote
 of five such readers misjudged 1 article out of 300. That beat most commercial detectors,
