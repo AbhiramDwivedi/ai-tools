@@ -55,24 +55,58 @@ That is the whole contract. A JSON schema makes the model fill the right fields 
 So we added a second check in code: prices outside three times the category median go to a review queue instead of the storefront. It caught four bad listings in the first two days, all of them off by a factor of a hundred because the model had mixed up cents and dollars. I would not ship structured output to production without a check like that, and I'd write it before the prompt.
 ```
 
-**What if the draft has no facts?** If you pass an empty AI draft like [`tests/sample-ai.md`](tests/sample-ai.md) ("fewer bugs, faster iteration, and happier developers"), the skill refuses to invent a fake outage or benchmark. It strips the fluff, marks `[TODO: ...]` where real specifics are missing, and interviews you for 3 to 5 concrete facts before drafting when placeholders would outnumber facts.
+## Example 2: Cutting an LLM engineering paragraph in half
 
-## Example 2: Line-by-line edits
+Here is a typical Opus 5.5 engineering paragraph (122 words) revised by the skill:
 
-`technical-writer` targets the structural habits editors keep fixing by hand, while keeping earned wit and punchy lines intact:
+**Before:**
 
-| Habit | Before (AI draft) | After (`technical-writer`) |
+```text
+Modern engineering teams are increasingly turning to localized vector caching layers to mitigate the round-trip latency penalties associated with external Large Language Model (LLM) APIs. By serializing frequently accessed embedding vectors directly into an in-memory Redis cluster adjacent to application pods, system architects can bypass redundant network hops during high-throughput inference cycles. This matters because distributed systems operating at scale are exceptionally vulnerable to tail-latency amplification. When a core service depends on multiple sequential LLM calls, even a minor variance in provider response time can cascade into thread pool exhaustion and downstream gateway timeouts. Implementing a localized caching strategy stabilizes the P99 latency baseline, ensuring predictable performance under peak production loads. Looking ahead, the convergence of edge computing and specialized neural hardware will fundamentally shift how we handle state management.
+```
+
+**After (56 words):**
+
+```text
+Storing frequently used embedding vectors in an in-memory Redis cluster next to your application pods avoids repeated round trips to external LLM APIs. When a service chains several LLM calls in sequence, a slow response from the provider can exhaust thread pools and trigger gateway timeouts. Caching embeddings locally keeps p99 latency steady under peak load [TODO: add measured p99 before/after or cache hit rate].
+```
+
+The causal chain (sequential LLM calls -> thread pool exhaustion -> gateway timeouts) stays intact. The generic opener, `"This matters because"`, trailing `-ing` clause, and `"Looking ahead"` speculation closer are gone, and the missing measurement is marked `[TODO]`.
+
+## Example 3: Refusing to fabricate on empty copy
+
+Most humanizers invent fake benchmarks or details to make empty marketing copy sound concrete. `technical-writer` refuses to fabricate and stops at the interview gate instead:
+
+**Before:**
+
+```text
+Our latest software update serves as a testament to innovation. It is not just a tool, but a complete paradigm shift that empowers teams to unlock their true potential and seamlessly elevate productivity.
+```
+
+**After:**
+
+```text
+[TODO: State what the software update actually changes, what workflow it speeds up, and by how much. The original draft contains no verifiable claims.]
+```
+
+## Example 4: Single-sentence edits across real tells
+
+These before/after pairs cover both older AI clichés and newer model habits:
+
+| Tell | Before (AI draft) | After (`technical-writer`) |
 |---|---|---|
-| Narrated significance | `Here is the edge that makes this chapter worth reading.` | `But` |
-| Empty contrast frame | `It's not about speed. It's about survival.` | `Caching keeps read traffic from saturating the primary database during peak load.` |
+| Contrast frame (`not just X, it's Y`) | `This update is not just a patch for security vulnerabilities; it's a complete architectural evolution.` | `This update fixes [TODO: which security vulnerabilities] and changes the underlying architecture [TODO: name what changed].` |
+| Contrast frame (`X is Y, not Z`) | `In incidents, "resolved" is a claim with a half-life, not a state.` | `In incidents, "resolved" is a claim with a half-life.` |
+| Soft self-narration + slogan | `The part that interests me is the tracking. It's where things go stale, and stale is expensive.` | `Tracking is the hard part. Once that state goes stale, the router sends work to the wrong place.` |
+| Current-model frames | `This matters because implementing a dependable caching layer can help you avoid unpredictable tail-latency spikes under peak production loads.` | `A local cache keeps p99 latency steady during peak load [TODO: add measured latency or load numbers].` |
+| Trailing `-ing` tautology | `Consumers benefit from the flexibility to use mobile wallets at participating merchants, improving convenience.` | `Shoppers can pay with mobile wallets at participating stores.` |
+| Copula avoidance | `The local hall serves as the polling place and boasts a car park.` | `The local hall is the polling place and has a car park.` |
+| Synonym cycling | `The protagonist faces many challenges. The main character must overcome obstacles. The central figure eventually triumphs. The hero returns home.` | `The protagonist faces [TODO: name the specific obstacles], overcomes them, and returns home.` |
+| Fake suspense + vague claim | `We offloaded state management to Redis. The result? A 40% reduction in latency and a significantly smoother user experience.` | `We moved state management to Redis. Latency dropped 40% [TODO: specify median or p99, and what changed for users].` |
 | Manufactured antithesis | `Tool use is how it stops talking and starts doing.` | `A tool lets the model act on the real system.` |
-| Trailing `-ing` analysis | `We rebuilt the cache, highlighting the importance of observability.` | `We rebuilt the cache, and the outage showed we had no alerts on eviction rate.` |
-| Current-model frames | `Why rate limits matter: looking ahead, backoff can help you avoid one of the most common failures.` | `Add exponential backoff to every client call, or a single retry storm will take the API down.` |
-| Self-narration | `The rest of this section is the routing half, which starts with...` | `The routing half needs a contract before it needs a model.` |
-| Fake suspense | `The result? A 40% latency drop.` | `Latency dropped 40% because the worker stopped opening a new TLS connection per request.` |
-| Manufactured closer | `The one line to hold: the schema guarantees the shape, and you are responsible for the content.` | `The schema gets you a well-formed object; checking that it is also correct is your code's job.` |
+| Narrated significance | `Here is the edge that makes this chapter worth reading.` | `But` |
 
-## Example 3: Review-only mode
+## Example 5: Review-only mode
 
 Ask for a review instead of a rewrite and the skill returns each quote paired with the problem and a suggested rewrite, leading with substance before surface tells:
 
