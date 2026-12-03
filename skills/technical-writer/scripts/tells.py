@@ -56,6 +56,8 @@ PATTERNS = [
     ("negative parallelism (X isn't Y. It's Z)",
      r"\b(?:is|are|was|were)n't (?:just |about |only |merely )?[^.?!]{1,60}[.;]\s+"
      r"(?:it|they|this|that)(?:'s|'re| is| are| was| were)\b"),
+    ("negative parallelism (X is Y, not Z)",
+     r"\b(?:is|are|was|were) (?:a|an|the|about) [^.,;?!]{1,45}, not (?:a|an|the|about)\b"),
     ("contrast fragment (Not the X. The Y.)",
      r"(?:^|[.!?]\s+)Not (?:the|a|an) [^.?!]{1,40}\.\s+(?:The|A|An|It)\b"),
     ("contrast pair (One is X. The other is Y.)", r"\bOne is\b[^.?!]{1,60}\.\s+The other is\b"),

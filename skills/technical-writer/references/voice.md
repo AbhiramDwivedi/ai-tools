@@ -38,9 +38,11 @@ moves from empty performance:
 - **Short punchy pairs:** Keep them when they land a real surprise or joke ("It is a perfectly
   valid object. It is also $389.00."). Cut empty fragments announcing a point ("Pricing shows
   the gap.", standalone "Mostly no.").
-- **Contrast frames ("not X, but Y" / "isn't X. It's Y"):** Default to the positive claim.
-  Keep a contrast only when the reader genuinely holds belief X, at most once per stretch.
-  Cut empty contrasts ("It's not about speed. It's about survival.").
+- **Contrast frames ("not X, but Y", "isn't X. It's Y", "X is Y, not Z"):** State the
+  positive claim directly instead of tagging ", not Z" on the end (`"resolved" is a claim
+  with a half-life, not a state` -> `"resolved" is a claim with a half-life`). Keep a contrast
+  only when the reader genuinely holds belief Z and dropping it would cause a real
+  misunderstanding; never stack two in a stretch.
 - **Metaphors:** Keep a metaphor when it explains something faster than a literal sentence
   ("A mode that skips it is a smoke detector with the sensor unscrewed. It still beeps. It
   just never beeps for smoke."). Cut decorative metaphors that add no clarity.

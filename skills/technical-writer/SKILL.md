@@ -15,15 +15,18 @@ and facts first; polish sentences second.
 
 ## Files to load
 
+Read only what the task needs (batch file reads in parallel):
+
 - **Always:** `~/.config/technical-writer/voice.md` (Windows:
   `%USERPROFILE%\.config\technical-writer\voice.md`) if it exists, plus `references/voice.md`.
   Where the personal profile speaks, it wins. If there is no personal profile and the user
   wants the skill to sound like them, mention `references/voice-template.md` once in the
   hand-back; do not stop the task for it.
+- **When revising or reviewing:** `references/ai-tells.md` and `scripts/tells.py`
+  (`python <this-skill-dir>/scripts/tells.py <file>` or `-` for stdin). Run `tells.py` once;
+  if Python is unavailable or fails, do not retry and check by eye.
 - **When drafting from scratch or using a format outside the voice table:** `references/craft.md`.
 - **When writing architecture docs, RFCs, or status reports:** `references/design-docs.md`.
-- **When revising or reviewing:** `references/ai-tells.md` and `scripts/tells.py`
-  (`python <this-skill-dir>/scripts/tells.py <file>` or pipe stdin with `-`).
 
 ## Workflow
 
@@ -73,13 +76,13 @@ Run these on your own draft and on any draft you are given.
   or the author's genuine first-person motive ("I wanted to work out...", "I built this
   diagram because..."), but do not spare document meta-talk or slogans just because they were
   in the input draft.
-- **Pass B (tells).** Run `scripts/tells.py` (or check by eye against `references/ai-tells.md`
-  if Python is unavailable). Treat hits as prompts to reread, not orders to delete. Rewrite
-  the sentence rather than swapping single words or turning em dashes into semicolons. Watch
-  especially for empty contrast frames, narrated significance (including soft first-person
-  announcers like "The part that interests me is..."), mid-piece slogans standing in for
-  mechanics ("stale is expensive"), trailing `-ing` pseudo-analysis, fabricated closers, and
-  current-model frames ("why X matters", "looking ahead").
+- **Pass B (tells).** Run `scripts/tells.py` once (if Python fails, do not retry; check by
+  eye). Treat hits as prompts to reread, not orders to delete. Rewrite the sentence rather
+  than swapping single words or turning em dashes into semicolons. Watch especially for
+  contrast frames ("not X, but Y", "isn't X. It's Y", "X is Y, not Z"), narrated significance
+  (including soft announcers like "The part that interests me is..."), mid-piece slogans
+  standing in for mechanics ("stale is expensive"), trailing `-ing` pseudo-analysis,
+  fabricated closers, and current-model frames ("why X matters", "looking ahead").
 - **Pass C (voice and ear).** Check against the voice profile and read aloud in your head.
   Fix stumbles and runs of identical sentence shapes. Do not overcorrect into choppy fragments,
   planted roughness, or over-hedged prose.

@@ -71,6 +71,19 @@ class TellsLinterTests(unittest.TestCase):
         kinds = {h["kind"] for h in json.loads(proc.stdout)["-"]["hits"]}
         self.assertIn("narrated significance", kinds)
 
+    def test_x_is_y_not_z_contrast_is_flagged(self):
+        prose = 'In incidents, "resolved" is a claim with a half-life, not a state.\n'
+        proc = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), "--json", "-"],
+            input=prose,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        kinds = {h["kind"] for h in json.loads(proc.stdout)["-"]["hits"]}
+        self.assertIn("negative parallelism (X is Y, not Z)", kinds)
+
     def test_missing_file_returns_clean_error(self):
         proc = run_tells(str(SKILL_DIR / "tests" / "does-not-exist.md"))
         self.assertEqual(proc.returncode, 1)
