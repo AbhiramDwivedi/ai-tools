@@ -1,10 +1,10 @@
 # technical-writer
 
-An agent skill that writes, edits, and reviews technical prose (blog posts, essays, reference docs, news pieces, READMEs) so it reads like a sharp engineer wrote it.
+An agent skill that writes, edits, and reviews technical prose (blog posts, essays, reference docs, news pieces, READMEs) so it reads like an engineer wrote it.
 
-Most "humanizer" prompts ban words like "delve" and strip em dashes. That fails for two reasons. First, heavy chatbot users spot machine prose with near-perfect accuracy (299 out of 300 in Russell et al. 2025) by judging the whole piece (no point of view, nothing specific, uniform smoothness), not single words. Second, newer models already dropped em dashes and picked up new tics like "this matters", "looking ahead", and "can help you" (Graphite, October 2026).
+Most "humanizer" prompts ban words like "delve" and strip em dashes. Token bans miss what readers notice: in Russell et al. (2025), heavy chatbot users caught 299 out of 300 articles by judging the whole piece (point of view, specifics, and uniform smoothness). Newer models have also dropped em dashes on their own and picked up new tics like "this matters", "looking ahead", and "can help you" (Graphite, October 2026).
 
-`technical-writer` fixes the thinking and facts first, and the wording second. It combines Zinsser's *On Writing Well*, Google developer documentation style, *Clarity*, AI-prose research, and an optional personal voice profile that lives outside the repo.
+`technical-writer` fixes the thinking and facts first, and the wording second. It draws on Zinsser's *On Writing Well*, Google developer documentation style, *Clarity*, and AI-prose research, with an optional personal voice profile stored outside the repo.
 
 ## Quick start
 
@@ -14,7 +14,7 @@ npx skills add AbhiramDwivedi/ai-tools --skill technical-writer
 
 Add `-g` to install globally across projects, or `--agent <name>` to target one tool (such as `claude-code` or `cursor`). To install every skill and plugin in this repo as symlinks (including Antigravity), clone the repo and run `./install.sh` on macOS/Linux or `.\install.ps1` on Windows. Any agent without a skills loader can read [`SKILL.md`](SKILL.md) directly.
 
-Invoke it in Claude Code or Antigravity with `/technical-writer`, in Codex with `$technical-writer`, or ask your agent to write, edit, or review prose:
+Run `/technical-writer` in Claude Code or Antigravity, `$technical-writer` in Codex, or ask your agent to write, edit, or review prose:
 
 ```text
 Draft a 500-word engineering post from these notes about why we moved off Redis Streams.
@@ -28,9 +28,9 @@ Revise draft.md with technical-writer. Keep my examples, cut the filler, and fla
 Review README.md with technical-writer. List substance problems first, then tells, with suggested rewrites.
 ```
 
-## Example 1: Rough author notes to a sharp post
+## Example 1: Rough notes to a finished post
 
-Give the skill messy notes with real facts, and it builds a direct, opinionated piece instead of a generic essay skeleton:
+Hand the skill rough notes with real facts, and it builds the post around the incident and the rule:
 
 **Input notes:**
 
@@ -57,7 +57,7 @@ So we added a second check in code: prices outside three times the category medi
 
 ## Example 2: Cutting an LLM engineering paragraph in half
 
-Here is a typical Opus 5.5 engineering paragraph (122 words) revised by the skill:
+A 122-word Opus 5.5 engineering paragraph, cut to 56 words:
 
 **Before:**
 
@@ -71,11 +71,11 @@ Modern engineering teams are increasingly turning to localized vector caching la
 Storing frequently used embedding vectors in an in-memory Redis cluster next to your application pods avoids repeated round trips to external LLM APIs. When a service chains several LLM calls in sequence, a slow response from the provider can exhaust thread pools and trigger gateway timeouts. Caching embeddings locally keeps p99 latency steady under peak load [TODO: add measured p99 before/after or cache hit rate].
 ```
 
-The causal chain (sequential LLM calls -> thread pool exhaustion -> gateway timeouts) stays intact. The generic opener, `"This matters because"`, trailing `-ing` clause, and `"Looking ahead"` speculation closer are gone, and the missing measurement is marked `[TODO]`.
+The causal chain (sequential LLM calls -> thread pool exhaustion -> gateway timeouts) stays intact. The generic opener, `"This matters because"`, the trailing `-ing` clause, and the `"Looking ahead"` closer are gone, and the missing measurement becomes a `[TODO]`.
 
 ## Example 3: Refusing to fabricate on empty copy
 
-Most humanizers invent fake benchmarks or details to make empty marketing copy sound concrete. `technical-writer` refuses to fabricate and stops at the interview gate instead:
+When given empty marketing copy, humanizers often invent benchmarks or details to make it sound concrete. `technical-writer` stops at the interview gate instead:
 
 **Before:**
 
@@ -91,7 +91,7 @@ Our latest software update serves as a testament to innovation. It is not just a
 
 ## Example 4: Single-sentence edits across real tells
 
-These before/after pairs cover both older AI clichés and newer model habits:
+These before/after pairs cover older AI clichés and newer model habits:
 
 | Tell | Before (AI draft) | After (`technical-writer`) |
 |---|---|---|
@@ -108,7 +108,7 @@ These before/after pairs cover both older AI clichés and newer model habits:
 
 ## Example 5: Review-only mode
 
-Ask for a review instead of a rewrite and the skill returns each quote paired with the problem and a suggested rewrite, leading with substance before surface tells:
+Ask for a review rather than a rewrite, and the skill lists substance problems before surface tells. Each item gives the quote, the problem, and a suggested fix:
 
 ```text
 1. [Substance - generic claim]
@@ -130,21 +130,23 @@ Ask for a review instead of a rewrite and the skill returns each quote paired wi
    database during peak load."
 ```
 
-## What sets it apart
+## How it works
 
-Fact extraction comes first. Before drafting, the skill pulls out the concrete names, numbers, errors, and point of view from your material. Missing specifics become `[TODO: ...]` markers rather than invented anecdotes, and if TODOs would outnumber facts, the skill asks 3 to 5 sharp questions first.
+Before drafting, the skill extracts the concrete names, numbers, errors, and point of view from your material. It marks missing specifics with `[TODO: ...]` and never invents details to fill a gap. When TODOs would outnumber facts, the skill pauses and asks 3 to 5 targeted questions before writing a word.
 
-Three-pass revision separates thinking from polish. Pass A (substance) reorders the argument, cuts 15 to 30 percent of padding, replaces generic claims with specifics, gives the strongest objection its own paragraph, and breaks up the predictable AI essay skeleton. Pass B (tells) runs the bundled stdlib Python linter (`scripts/tells.py`) and rewrites flagged sentences rather than swapping tokens. Pass C (voice and ear) checks against the voice profile while keeping earned wit, metaphors, and punchy lines.
+Every draft goes through three revision passes so structural fixes happen before sentence polish:
 
-The skill loads only what the task needs. Essays, reference docs, and news pieces use the core voice and craft rules; architecture docs, RFCs, and status reports load [`references/design-docs.md`](references/design-docs.md) for C4 Mermaid diagrams, coined-ID rules, and open-item framing.
+1. Pass A (substance) reorders the argument, cuts 15 to 30 percent of padding, replaces generic claims with specifics, gives the strongest objection its own paragraph, and breaks up the default AI essay skeleton.
+2. Pass B (tells) runs the bundled stdlib Python linter (`scripts/tells.py`) and rewrites flagged sentences from scratch instead of swapping single words.
+3. Pass C (voice and ear) checks the draft against the voice profile while keeping earned wit, metaphors, and punchy lines.
 
-AI disclosure stays honest. The skill adds a short italic line when your profile, you, or the publication ask for one, and offers one otherwise. Disclosure never lowers the bar for the prose.
+Essays, reference docs, and news pieces load only the core voice and craft rules. When you write an architecture doc, RFC, or status report, the skill also loads [`references/design-docs.md`](references/design-docs.md) for C4 Mermaid diagrams, coined-ID rules, and open-item framing.
+
+When your voice profile, prompt, or target publication asks for AI disclosure, the skill adds a one-line italic note. Otherwise it leaves disclosure out and mentions in the hand-back that it can add one, unless your profile opts out.
 
 ## Make it sound like you
 
-The skill works out of the box with the default voice in [`references/voice.md`](references/voice.md). To match your own voice, create `~/.config/technical-writer/voice.md` (on Windows, `%USERPROFILE%\.config\technical-writer\voice.md`) starting from [`references/voice-template.md`](references/voice-template.md).
-
-Because the file lives outside the skill directory, updating or reinstalling never overwrites it. Where your profile speaks, it overrides the default; anything you leave out falls back to `references/voice.md`.
+By default, the skill uses [`references/voice.md`](references/voice.md). To match your own style, copy [`references/voice-template.md`](references/voice-template.md) to `~/.config/technical-writer/voice.md` (on Windows, `%USERPROFILE%\.config\technical-writer\voice.md`) and fill in your preferences. It lives outside the skill folder, so updates never touch it. Anything you set wins; the rest falls back to the default.
 
 ## What's inside
 
