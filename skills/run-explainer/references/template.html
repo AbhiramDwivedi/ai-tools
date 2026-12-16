@@ -61,13 +61,14 @@
   .map .to.gone { text-decoration: line-through; color: var(--muted); }
   .map .label { grid-column: 3; color: var(--muted); font-size: 13px; margin-top: -6px; }
   .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  table { width: 100%; min-width: 640px; border-collapse: collapse; background: var(--card); }
   th, td { text-align: left; vertical-align: top; padding: 10px 12px;
     border-bottom: 1px solid var(--line); }
   th { font-size: 12px; color: var(--muted); font-weight: 600; }
   tr:last-child td { border-bottom: 0; }
-  .src { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px;
-    border: 1px solid currentColor; background: var(--chip-bg); overflow-wrap: anywhere; margin: 2px 0; }
+  .src { display: inline-block; max-width: 100%; font-size: 12px; line-height: 1.4;
+    padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor;
+    background: var(--chip-bg); overflow-wrap: anywhere; margin: 2px 0; }
   .src.seen, .src.ran { color: var(--seen); }
   .src.told { color: var(--told); }
   .src.inferred { color: var(--inferred); }
