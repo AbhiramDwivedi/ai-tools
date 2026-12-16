@@ -22,6 +22,15 @@ relays) so no single agent accumulates a huge context window. Covers writing che
 briefs, matching model strength to the task, handling `CHECKPOINT:` reports, and writing concise
 handoff notes. See [`skills/split-work/SKILL.md`](skills/split-work/SKILL.md).
 
+### run-explainer
+
+Ends an agent run with an explainer a human can act on: what the agent needs from you, what it
+did (with a change map when files were split or moved), its decisions and assumptions, and side
+notes, each tagged with where it came from (`seen`, `ran`, `told`, `inferred`, `recalled`). Also
+decodes another agent's summary. Writes a single-file HTML page (no scripts, works offline) plus a
+short Markdown version in the agent's final message. See
+[`skills/run-explainer/README.md`](skills/run-explainer/README.md) for prior art and design notes.
+
 ## Plugins
 
 ### worktrees
@@ -41,7 +50,7 @@ shared Python helpers in [`plugins/worktrees/`](plugins/worktrees/README.md).
 
 ## Install
 
-Install a standalone skill (`technical-writer` or `split-work`) with the `skills` CLI:
+Install a standalone skill (`technical-writer`, `split-work`, or `run-explainer`) with the `skills` CLI:
 
 ```sh
 npx skills add AbhiramDwivedi/ai-tools --skill technical-writer

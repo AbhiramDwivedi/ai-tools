@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+  Run explainer page template.
+  Copy this file, replace every {{PLACEHOLDER}}, repeat or delete the example items,
+  and delete sections other than "Needs from you" when they have nothing in them.
+  Plain HTML and CSS only: no scripts, no fonts or images from the network.
+  Source chips: use class "src seen", "src ran", "src told", "src inferred",
+  "src recalled", or "src agent", and keep the tag word visible in the chip text.
+  HTML-escape pasted text (< as &lt;, > as &gt;, & as &amp;).
+  Before saving, search the file for two opening braces: every match is a missed placeholder.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run explainer: {{GOAL}}</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1b; --muted: #5f5f5a; --line: #deded8;
+    --block: #b42318; --soon: #b54708; --later: #475467;
+    --seen: #067647; --told: #175cd3; --inferred: #b54708; --recalled: #667085; --agent: #b42318;
+    --chip-bg: rgba(0, 0, 0, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --card: #1f1f1d; --text: #ecece8; --muted: #a3a39c; --line: #3a3a36;
+      --block: #f97066; --soon: #fdb022; --later: #98a2b3;
+      --seen: #47cd89; --told: #84adff; --inferred: #fdb022; --recalled: #98a2b3; --agent: #f97066;
+      --chip-bg: rgba(255, 255, 255, 0.07);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+    margin: 32px 0 10px; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; }
+  .meta { color: var(--muted); }
+  .status { display: inline-block; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); margin-right: 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; margin: 0 0 10px; }
+  .needs .card { border-left: 4px solid var(--later); }
+  .needs .card.blocking { border-left-color: var(--block); }
+  .needs .card.before { border-left-color: var(--soon); }
+  .urgency { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .blocking .urgency { color: var(--block); }
+  .before .urgency { color: var(--soon); }
+  .later .urgency { color: var(--later); }
+  .ask { font-weight: 600; margin: 2px 0 4px; }
+  .why { color: var(--muted); margin: 0; }
+  .map { display: grid; grid-template-columns: max-content max-content 1fr; gap: 8px 12px;
+    align-items: center; }
+  .map .from, .map .to { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+  .map .verb { color: var(--muted); font-size: 13px; }
+  .map .to { justify-self: start; }
+  .map .to.gone { text-decoration: line-through; color: var(--muted); }
+  .map .label { grid-column: 3; color: var(--muted); font-size: 13px; margin-top: -6px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px;
+    border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  .src { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px;
+    border: 1px solid currentColor; background: var(--chip-bg); overflow-wrap: anywhere; margin: 2px 0; }
+  .src.seen, .src.ran { color: var(--seen); }
+  .src.told { color: var(--told); }
+  .src.inferred { color: var(--inferred); }
+  .src.recalled { color: var(--recalled); border-style: dashed; }
+  .src.agent { color: var(--agent); border-style: dashed; }
+  .note p { margin: 4px 0; }
+  .note .label { color: var(--muted); font-size: 13px; }
+  ul.plain, ol.plain { margin: 0; padding-left: 20px; }
+  .legend { color: var(--muted); font-size: 13px; margin-top: 40px; }
+  @media (max-width: 600px) {
+    .map { grid-template-columns: 1fr; gap: 4px; }
+    .map > span:empty { display: none; }
+    .map .label { grid-column: 1; margin: 0 0 10px; }
+    .map .from, .map .to { overflow-wrap: anywhere; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Run explainer: {{GOAL}}</h1>
+  <p class="meta"><span class="status">{{STATUS: Done | Partly done | Blocked}}</span>
+    Needs you: {{N}} items ({{K}} blocking). {{DATE}}.</p>
+  <p class="meta">Where: {{BRANCH, PR, OR COMMIT; or uncommitted in PATH}}</p>
+</header>
+
+<section class="needs">
+  <h2>1. Needs from you</h2>
+  <!-- One card per item. Classes: "card blocking", "card before", "card later". -->
+  <div class="card blocking">
+    <div class="urgency">Blocking</div>
+    <p class="ask">{{ACTION, verb first}}</p>
+    <p class="why">Why: {{REASON}}. If you skip it: {{CONSEQUENCE}}.</p>
+  </div>
+  <div class="card before">
+    <div class="urgency">Before merge</div>
+    <p class="ask">{{ACTION}}</p>
+    <p class="why">Why: {{REASON}}. Default if you don't answer: {{DEFAULT}}.</p>
+  </div>
+  <!-- When nothing is needed, keep the section with one card:
+  <div class="card later"><p class="ask">Nothing. {{NEXT NATURAL STEP}}.</p></div> -->
+</section>
+
+<section>
+  <h2>2. What happened</h2>
+  <div class="card">
+    <p>{{TWO TO FOUR PLAIN SENTENCES: what was asked, what was done, the result.}}</p>
+    <p><strong>Beyond the ask:</strong> {{ANYTHING NOT REQUESTED, with a reason, or delete this line}}</p>
+  </div>
+  <!-- Change map: one row per move. Verbs: split, merged, moved, renamed, new, deleted.
+       A split repeats the source cell as an empty span on later rows. -->
+  <div class="card map">
+    <span class="from">{{old/path.py}}</span><span class="verb">split &#8594;</span><span class="to">{{new/a.py}}</span>
+    <span></span><span></span><span class="label">{{what a.py holds}}</span>
+    <span></span><span class="verb">&#8594;</span><span class="to">{{new/b.py}}</span>
+    <span></span><span></span><span class="label">{{what b.py holds}}</span>
+    <span class="from">{{old/util.py}}</span><span class="verb">deleted</span><span class="to gone">{{old/util.py}}</span>
+    <span></span><span></span><span class="label">{{where its contents went}}</span>
+  </div>
+</section>
+
+<section>
+  <h2>3. Decisions</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Decision</th><th scope="col">Instead of</th><th scope="col">Why</th><th scope="col">Undo cost</th><th scope="col">Source</th></tr></thead>
+    <tbody><tr><td>{{DECISION}}</td><td>{{ALTERNATIVE}}</td><td>{{REASON}}</td><td>{{trivial | an hour | hard | one-way}}</td>
+      <td><span class="src seen">seen: {{path:line}}</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>4. Assumptions</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">I assumed</th><th scope="col">Because</th><th scope="col">If wrong</th><th scope="col">How to check</th><th scope="col">Source</th></tr></thead>
+    <tbody><tr><td>{{ASSUMPTION}}</td><td>{{REASON}}</td><td>{{WHAT BREAKS}}</td><td>{{QUICK CHECK}}</td>
+      <td><span class="src inferred">inferred: {{from what}}</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>5. Side notes</h2>
+  <div class="card note">
+    <p><strong>{{THE NOTE, as a plain fact}}</strong></p>
+    <p><span class="label">Came from:</span> <span class="src seen">seen: {{path:line}}</span> {{how you came across it}}</p>
+    <p><span class="label">Matters because:</span> {{effect on this work or this user}}</p>
+    <p><span class="label">Action:</span> {{none | later | now: what}}</p>
+  </div>
+</section>
+
+<section>
+  <h2>6. Not done or not verified</h2>
+  <div class="card"><ul class="plain">
+    <li>{{ITEM}}: {{why, and what it would take}}</li>
+  </ul></div>
+</section>
+
+<section>
+  <h2>7. Evidence</h2>
+  <div class="card"><ul class="plain">
+    <li><code>{{command}}</code>: {{result in a few words}}</li>
+  </ul></div>
+</section>
+
+<!-- Decode mode only: questions the user can send back to the other agent. Delete otherwise. -->
+<section>
+  <h2>8. Ask the other agent</h2>
+  <div class="card"><ol class="plain">
+    <li>{{QUESTION that would settle an unexplained claim}}</li>
+  </ol></div>
+</section>
+
+<p class="legend">Sources:
+  <span class="src seen">seen</span> read in a file or log during the run.
+  <span class="src ran">ran</span> output of a command run during the run.
+  <span class="src told">told</span> said by the user or the brief.
+  <span class="src inferred">inferred</span> reasoned from other facts.
+  <span class="src recalled">recalled</span> general knowledge, not checked here.
+  <span class="src agent">agent says</span> claimed by another agent without evidence.</p>
+
+</main>
+</body>
+</html>
